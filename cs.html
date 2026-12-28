@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enginery.AI – AI infrastruktura budoucnosti</title>
+<meta name="description" content="Enginery.AI vyvíjí AI Box pro ambientní inteligenci: AI skrytá za sklem v nábytku, zrcadlech a příčkách. Navržený pro evropská pravidla, CE certifikaci připravujeme.">
+<link rel="icon" href="mark.svg">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="cs" href="cs.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--soft:#F4F6F7;--ink:#14171B;--mut:#535B64;--line:#DDE1E4;--cyan:#0E8A9C;--cyan2:#2FB8CC;--metal:#9AA1A9;--amber:#C98A12;--glass:#14171B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:var(--cyan)}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan2);margin-right:8px;vertical-align:1px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--glass);color:#fff;text-decoration:none;font-weight:600;border-radius:6px}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
+header img{height:40px;width:auto;display:block}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:15px}
+nav a:hover{color:var(--cyan)}
+.lang{border:1.5px solid var(--ink);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px!important;padding:6px 10px!important;margin-left:8px}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding-block:60px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0}
+.hero p{color:var(--mut);font-size:19px;max-width:560px}
+.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.sec{padding-block:64px;border-bottom:1px solid var(--line)}
+.sec.s{background:var(--soft)}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin:12px 0 10px}
+.lead{color:var(--mut);max-width:720px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.card h3{font-size:20px;margin:10px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.card .photo{margin:-24px -24px 16px;width:calc(100% + 48px);border-radius:10px 10px 0 0}
+.num{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:30px}
+.box{border-radius:10px;padding:28px;border:1px solid var(--line);background:#fff}
+.box.d{background:var(--glass);color:#EEF1F3;border-color:var(--glass)}
+.box.d p,.box.d li{color:#B9C0C7}
+.box h3{font-size:24px;margin:8px 0 10px}
+.box ul{margin:12px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid currentColor;color:var(--cyan)}
+.box.d .tag{color:var(--cyan2)}
+.chk{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--cyan)}
+.chk b{font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.tier{border:1px solid var(--line);border-top:4px solid var(--metal);border-radius:10px;padding:24px;background:#fff}
+.tier:nth-child(3){border-top-color:var(--cyan)}
+.tier dl{margin:14px 0 0;display:grid;gap:10px}
+.tier dt{font-size:13px;color:var(--mut)}
+.tier dd{margin:0;font-weight:600}
+.eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+.eco a,.eco div{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);background:#fff}
+.eco b{display:block;font-family:Montserrat,sans-serif;font-size:19px;margin-bottom:6px}
+.eco span{color:var(--mut);font-size:15px}
+.eco .me{background:var(--glass);color:#fff}.eco .me span{color:#B9C0C7}
+.steps{display:grid;gap:0;margin-top:26px;max-width:760px}
+.steps div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.steps b{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);font-weight:400;padding-top:3px}
+.contact{background:var(--glass);color:#EEF1F3}
+.contact .lead{color:#B9C0C7}
+.contact .btn{background:#fff;color:var(--glass)}
+.contact .btn.g{background:transparent;color:#fff;border-color:#fff}
+footer{background:var(--glass);color:#9AA3AC;border-top:1px solid #2A2F35;font-size:14px}
+footer .w{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;padding-block:24px}
+footer a{color:#4FD3E6}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.steps div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="#top" aria-label="Enginery.AI, nahoru"><span translate="no" class="notranslate" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-weight:700;font-size:22px;color:#14171B"><img src="mark.svg" alt="" style="height:38px">Enginery<b style="color:#0E8A9C">.AI</b></span></a>
+<nav><a translate="no" class="notranslate" href="#ai-box">AI Box</a><a href="#compliance">Certifikace</a><a href="#pouziti">Použití</a><a href="#partneri">Pro partnery</a><a href="#ekosystem">Ekosystém</a><a href="#kontakt">Kontakt</a><a class="lang" href="index.html" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<div><div class="mono"><span class="dot"></span><span translate="no" class="notranslate">Enginery.AI</span> · AI infrastruktura budoucnosti</div>
+<h1>Hardware pro ambientní inteligenci, navržený pro evropská pravidla.</h1>
+<p>Vyvíjíme a vyrábíme AI Box: mozek, který se schová za sklo v nábytku, zrcadle nebo skleněné příčce. Když je vypnutý, není vidět. Když se zapne, mluví s lidmi přirozeným jazykem.</p>
+<div class="acts"><a class="btn" href="#ai-box">Jak AI Box funguje</a><a class="btn g" href="#partneri">Chci být partner</a></div></div>
+<img class="photo" src="https://static.wixstatic.com/media/51e714_169257cf1281462e8768d3e30e935a92~mv2.jpg" alt="Skleněná stěna v lobby s AI průvodcem, který vítá návštěvníky"></div></section>
+
+<section class="sec"><div class="w">
+<div class="mono">Proč to děláme</div>
+<h2>Svět se přesouvá od obrazovek k AI, která je součástí prostoru.</h2>
+<p class="lead">Ambientní inteligence je AI vestavěná do architektury: do zrcadel, příček a nábytku. Software na ni existuje. Chybí ale hardware, se kterým jde AI legálně uvést na evropský trh. To je místo, kde stojíme my.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Legislativa brzdí</h3><p>EU AI Act, CE certifikace (EMC, LVD) a GDPR. Pro softwarové firmy je cesta na trh složitá a drahá.</p></div>
+<div class="card"><div class="num">02</div><h3>Cloud nestačí</h3><p>Hotely, nemocnice a firmy nechtějí posílat obraz a zvuk ze svých prostor do cizího cloudu.</p></div>
+<div class="card"><div class="num">03</div><h3>Naše odpověď</h3><p>AI uzel, který se dá zabudovat do čehokoli. Připravujeme ho na CE certifikaci a vyvíjíme verzi, která zpracuje data lokálně.</p></div>
+</div></div></section>
+
+<section class="sec s" id="ai-box"><div class="w">
+<div class="mono">Produkt</div>
+<h2>AI Box ve dvou verzích</h2>
+<p class="lead">Unifikované šasi pro skrytou montáž. Řeší výpočetní výkon, chlazení, stínění a napájení. Partner ho jen zabuduje do svého produktu.</p>
+<div class="two">
+<div class="box"><span class="tag">Fáze I · nyní</span><h3>AI Box Light</h3><p>Vstupní brána. Kompaktní uzel s AI akcelerátorem a rychlým napojením na hlasové služby. Ideální pro obchody, hotely a turistická místa.</p>
+<ul><li>Hlasová komunikace s velmi nízkou odezvou</li><li>Nejrychlejší cesta na trh</li><li>Připravujeme pro CE certifikaci</li></ul></div>
+<div class="box d"><span class="tag">Fáze II · vývoj</span><h3>AI Box Heavy Edge</h3><p>Výkonný lokální uzel pro plně offline provoz. Obraz ani zvuk nikdy neopustí místnost.</p>
+<ul><li>Lokální jazykové modely</li><li>Provoz bez internetu (air-gapped)</li><li>Pro zdravotnictví, firmy a prémiové hotely</li></ul></div>
+</div>
+<div class="two">
+<div class="box"><span class="tag">Rozhraní</span><h3>Dead-front sklo</h3><p>Speciálně upravené sklo, za kterým jsou displej i senzory úplně neviditelné, dokud se neaktivují. Výrobu skla máme pod vlastní kontrolou.</p></div>
+<div class="box"><span class="tag">Soukromí</span><h3>Edge computing</h3><p>Verzi Heavy Edge vyvíjíme tak, aby data zpracovala přímo na místě, bez cloudu. AI Box Light používá pro řeč a odpovědi cloudové služby.</p></div>
+</div></div></section>
+
+<section class="sec" id="compliance"><div class="w">
+<div class="mono">Compliance by Design</div>
+<h2>Hardware jako právní štít</h2>
+<p class="lead">Software tvoří inteligenci. Ale jen certifikovaný hardware ji může legálně uvést do fyzického světa. Proto AI Box od začátku navrhujeme tak, aby prošel evropskými pravidly. Certifikovaný zatím není, pracujeme na tomhle:</p>
+<ul class="chk">
+<li><b>CE certifikace</b> – elektromagnetická kompatibilita (EMC) a bezpečnost nízkého napětí (LVD).</li>
+<li><b>EU AI Act</b> – žádná biometrická analýza v cloudu, žádné zakázané případy užití.</li>
+<li><b>GDPR</b> – jasná informace, co se kde zpracovává. U verze Heavy Edge mají data zůstat v místnosti.</li>
+<li><b>Bezpečné šasi</b> – samozhášivé materiály, stínění rušení a uzamčený firmware proti neoprávněným zásahům.</li>
+</ul></div></section>
+
+<section class="sec s" id="pouziti"><div class="w">
+<div class="mono">Kde AI Box pomáhá</div>
+<h2>AI, která vítá, radí a pomáhá</h2>
+<div class="grid">
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_885c960e23c34f4b9c1ce86693cc6d12~mv2.jpg" alt="Zrcadlo v glampingu s AI recepční, která nabízí wifi, vířivku a snídani" loading="lazy"><h3>Hotely a glamping</h3><p>Recepční v zrcadle: heslo k wifi, objednání snídaně, tipy na výlet, ovládání topení a vířivky.</p></div>
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_169257cf1281462e8768d3e30e935a92~mv2.jpg" alt="AI průvodce ve skleněné stěně firemní lobby" loading="lazy"><h3>Lobby a obchody</h3><p>Průvodce ve skleněné stěně, který odpoví návštěvníkům a ukáže cestu.</p></div>
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_09184a7e7c6e41dfaf313b0150afadd7~mv2.jpg" alt="Asistenční panely v rehabilitačním centru" loading="lazy"><h3>Péče a zdravotnictví</h3><p>Asistent pro příjem pacientů a komunikaci. Vždy jen s odbornými partnery a bez narušení soukromí.</p></div>
+<div class="card"><div class="num">+</div><h3>Školy a vývojáři</h3><p>AI stůl a programovací sandbox pro výuku. Bezpečné prostředí pro první vlastní AI projekty.</p></div>
+</div></div></section>
+
+<section class="sec" id="partneri"><div class="w">
+<div class="mono">B2B · pro partnery</div>
+<h2>My dodáme mozek. Vy vyrobíte krásný produkt.</h2>
+<p class="lead">Sklenáři, truhláři a výrobci nábytku nepotřebují IT oddělení. AI Box zabudují do svého designu a prodávají AI produkt pod vlastní značkou. CE certifikace AI Boxu je naše práce.</p>
+<div class="tiers">
+<div class="tier"><span class="mono">Úroveň 1</span><h3 style="margin-top:8px">Blank Canvas</h3><dl><dt>Pro koho</dt><dd>Nezávislí vývojáři</dd><dt>Co dodáme</dt><dd>Hardware bez OS, CE certifikaci připravujeme</dd></dl></div>
+<div class="tier"><span class="mono">Úroveň 2</span><h3 style="margin-top:8px">DevKit</h3><dl><dt>Pro koho</dt><dd>Softwarová studia a integrátoři</dd><dt>Co dodáme</dt><dd>Hardware + základní systém v bezpečném sandboxu</dd></dl></div>
+<div class="tier"><span class="mono">Úroveň 3</span><h3 style="margin-top:8px">Full SaaS</h3><dl><dt>Pro koho</dt><dd>Hotely, firmy, obchody</dd><dt>Co dodáme</dt><dd>Hardware + vyladěný konverzační AI agent</dd></dl></div>
+</div></div></section>
+
+<section class="sec" id="pristup"><div class="w">
+<div class="mono">Partnerská sekce · jen na pozvánku</div>
+<h2>Uzavřené materiály pro partnery</h2>
+<p class="lead">Technické podklady, plán integrace AI Boxu a návrhy spolupráce sdílíme jen s pozvanými partnery. Přístup dostanete osobním odkazem.</p>
+<div class="acts"><a class="btn" href="mailto:enginery.ai@gmail.com?subject=%C5%BD%C3%A1dost%20o%20p%C5%99%C3%ADstup%20do%20partnersk%C3%A9%20sekce">Požádat o přístup</a></div>
+</div></section>
+<section class="sec s" id="ekosystem"><div class="w">
+<div class="mono">Ekosystém</div>
+<h2>Kde všude AI Box najdete</h2>
+<div class="eco">
+<div class="me"><b translate="no" class="notranslate">Enginery.AI</b><span>Vývoj a výroba AI Boxu a příprava certifikace.</span></div>
+<a href="https://czechrepublic.ai/#ai-box"><b>czechrepublic.ai</b><span>Česká AI komunita, kurzy a AI Box v domácnosti.</span></a>
+<a href="https://fantasy-hotel.com"><b>Projekt v pohádce</b><span>Pohádková ubytování, kde AI Box vítá hosty.</span></a>
+<div><b>Growsign</b><span>Kuchyně, skříně a obývací stěny s AI Boxem.</span></div>
+</div>
+<div class="steps">
+<div><b>Hotovo</b><span>Funkční prototyp AI Boxu Light s hlasovým asistentem.</span></div>
+<div><b>Probíhá</b><span>Předcertifikační měření, vývoj lakovací linky na sklo, prostor pro buňkovou výrobu.</span></div>
+<div><b>Další krok</b><span>CE certifikace modelu Light a první certifikované kusy pro výrobní partnery.</span></div>
+</div></div></section>
+
+<section class="sec" id="spusteni"><div class="w">
+<div class="mono">Spuštění projektu</div>
+<h2>Co nás čeká při spuštění</h2>
+<p class="lead">Prototyp funguje. Tohle jsou úkoly, které zbývají do výroby. Tu připravujeme na rok 2027.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>CE certifikace</h3><p>Měření elektromagnetické kompatibility (EMC) a bezpečnosti nízkého napětí (LVD) u AI Boxu Light.</p></div>
+<div class="card"><div class="num">02</div><h3>Stavba výrobních buněk</h3><p>Stavební buňky, každá zařízená jako malá dílna, kde se dá AI Box vyrábět.</p></div>
+<div class="card"><div class="num">03</div><h3>Decentralizovaná výroba</h3><p>Místo jedné velké továrny síť menších buněk, které pracují podle stejného postupu.</p></div>
+<div class="card"><div class="num">04</div><h3>Dokončení softwaru</h3><p>Dodělání hlasového asistenta, průběžné testy a dokumentace pro další vývojáře.</p></div>
+</div></div></section>
+
+<section class="sec contact" id="kontakt"><div class="w">
+<div class="mono" style="color:#9AA3AC"><span class="dot"></span>Kontakt</div>
+<h2>Chcete AI Box ve svém produktu?</h2>
+<p class="lead">Jsme tým elektrotechniků, vývojářů a lidí ze sklářské výroby. Ozvěte se, pošleme podklady a domluvíme ukázku.</p>
+<div class="acts"><a class="btn" href="mailto:enginery.ai@gmail.com?subject=Enginery.AI%20%E2%80%93%20z%C3%A1jem%20o%20AI%20Box">Napsat e-mail</a><a class="btn g" href="https://czechrepublic.ai/#ai-box">AI Box na czechrepublic.ai</a></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 <span translate="no" class="notranslate">Enginery.AI</span> · AI infrastruktura budoucnosti</span><span>Součást <a href="https://czechrepublic.ai">czechrepublic.ai</a></span></div></footer>
+</body>
+</html>

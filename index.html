@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enginery.AI – AI infrastructure of the future</title>
+<meta name="description" content="Enginery.AI develops the AI Box for ambient intelligence: AI hidden behind glass in furniture, mirrors and partitions. Designed for European rules, CE certification in preparation.">
+<link rel="icon" href="mark.svg">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="cs" href="cs.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--soft:#F4F6F7;--ink:#14171B;--mut:#535B64;--line:#DDE1E4;--cyan:#0E8A9C;--cyan2:#2FB8CC;--metal:#9AA1A9;--amber:#C98A12;--glass:#14171B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:var(--cyan)}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--cyan2);margin-right:8px;vertical-align:1px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--glass);color:#fff;text-decoration:none;font-weight:600;border-radius:6px}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
+header img{height:40px;width:auto;display:block}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:15px}
+nav a:hover{color:var(--cyan)}
+.lang{border:1.5px solid var(--ink);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px!important;padding:6px 10px!important;margin-left:8px}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding-block:60px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0}
+.hero p{color:var(--mut);font-size:19px;max-width:560px}
+.photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.sec{padding-block:64px;border-bottom:1px solid var(--line)}
+.sec.s{background:var(--soft)}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin:12px 0 10px}
+.lead{color:var(--mut);max-width:720px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+.card h3{font-size:20px;margin:10px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.card .photo{margin:-24px -24px 16px;width:calc(100% + 48px);border-radius:10px 10px 0 0}
+.num{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:30px}
+.box{border-radius:10px;padding:28px;border:1px solid var(--line);background:#fff}
+.box.d{background:var(--glass);color:#EEF1F3;border-color:var(--glass)}
+.box.d p,.box.d li{color:#B9C0C7}
+.box h3{font-size:24px;margin:8px 0 10px}
+.box ul{margin:12px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid currentColor;color:var(--cyan)}
+.box.d .tag{color:var(--cyan2)}
+.chk{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--cyan)}
+.chk b{font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.tier{border:1px solid var(--line);border-top:4px solid var(--metal);border-radius:10px;padding:24px;background:#fff}
+.tier:nth-child(3){border-top-color:var(--cyan)}
+.tier dl{margin:14px 0 0;display:grid;gap:10px}
+.tier dt{font-size:13px;color:var(--mut)}
+.tier dd{margin:0;font-weight:600}
+.eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+.eco a,.eco div{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;text-decoration:none;color:var(--ink);background:#fff}
+.eco b{display:block;font-family:Montserrat,sans-serif;font-size:19px;margin-bottom:6px}
+.eco span{color:var(--mut);font-size:15px}
+.eco .me{background:var(--glass);color:#fff}.eco .me span{color:#B9C0C7}
+.steps{display:grid;gap:0;margin-top:26px;max-width:760px}
+.steps div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.steps b{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);font-weight:400;padding-top:3px}
+.contact{background:var(--glass);color:#EEF1F3}
+.contact .lead{color:#B9C0C7}
+.contact .btn{background:#fff;color:var(--glass)}
+.contact .btn.g{background:transparent;color:#fff;border-color:#fff}
+footer{background:var(--glass);color:#9AA3AC;border-top:1px solid #2A2F35;font-size:14px}
+footer .w{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;padding-block:24px}
+footer a{color:#4FD3E6}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.steps div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="#top" aria-label="Enginery.AI, back to top"><span translate="no" class="notranslate" style="display:flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-weight:700;font-size:22px;color:#14171B"><img src="mark.svg" alt="" style="height:38px">Enginery<b style="color:#0E8A9C">.AI</b></span></a>
+<nav><a translate="no" class="notranslate" href="#ai-box">AI Box</a><a href="#compliance">Certification</a><a href="#pouziti">Use cases</a><a href="#partneri">Partners</a><a href="#ekosystem">Ecosystem</a><a href="#kontakt">Contact</a><a class="lang" href="cs.html" hreflang="cs" lang="cs" aria-label="Česká verze">CZ</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<div><div class="mono"><span class="dot"></span><span translate="no" class="notranslate">Enginery.AI</span> · AI infrastructure of the future</div>
+<h1>Hardware for ambient intelligence, designed for European rules.</h1>
+<p>We design and build the AI Box: a brain that hides behind glass in furniture, a mirror or a glass partition. Switched off, it is invisible. Switched on, it talks to people in natural language.</p>
+<div class="acts"><a class="btn" href="#ai-box">How the AI Box works</a><a class="btn g" href="#partneri">Become a partner</a></div></div>
+<img class="photo" src="https://static.wixstatic.com/media/51e714_169257cf1281462e8768d3e30e935a92~mv2.jpg" alt="Glass wall in a lobby with an AI guide welcoming visitors"></div></section>
+
+<section class="sec"><div class="w">
+<div class="mono">Why we do it</div>
+<h2>The world is moving from screens to AI that is part of the space.</h2>
+<p class="lead">Ambient intelligence is AI built into architecture: into mirrors, partitions and furniture. The software already exists. What is missing is hardware that can legally bring AI to the European market. That is where we stand.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Regulation slows things down</h3><p>EU AI Act, CE certification (EMC, LVD) and GDPR. For software companies the road to market is complex and expensive.</p></div>
+<div class="card"><div class="num">02</div><h3>Cloud is not enough</h3><p>Hotels, hospitals and companies do not want to send video and audio from their premises to someone else's cloud.</p></div>
+<div class="card"><div class="num">03</div><h3>Our answer</h3><p>An AI node that can be built into anything. We are preparing it for CE certification and developing a version that processes data locally.</p></div>
+</div></div></section>
+
+<section class="sec s" id="ai-box"><div class="w">
+<div class="mono">Product</div>
+<h2>AI Box in two versions</h2>
+<p class="lead">A unified chassis for concealed installation. It handles compute, cooling, shielding and power. The partner simply builds it into their product.</p>
+<div class="two">
+<div class="box"><span class="tag">Phase I · now</span><h3>AI Box Light</h3><p>The entry point. A compact node with an AI accelerator and a fast link to voice services. Ideal for shops, hotels and tourist sites.</p>
+<ul><li>Voice interaction with very low latency</li><li>Fastest route to market</li><li>Being prepared for CE certification</li></ul></div>
+<div class="box d"><span class="tag">Phase II · in development</span><h3>AI Box Heavy Edge</h3><p>A powerful local node for fully offline operation. Video and audio never leave the room.</p>
+<ul><li>Local language models</li><li>Runs without internet (air-gapped)</li><li>For healthcare, businesses and premium hotels</li></ul></div>
+</div>
+<div class="two">
+<div class="box"><span class="tag">Interface</span><h3>Dead-front glass</h3><p>Specially treated glass that keeps the display and sensors completely invisible until they activate. We control the glass production ourselves.</p></div>
+<div class="box"><span class="tag">Privacy</span><h3>Edge computing</h3><p>We are developing the Heavy Edge version to process data on site, without the cloud. AI Box Light uses cloud services for speech and answers.</p></div>
+</div></div></section>
+
+<section class="sec" id="compliance"><div class="w">
+<div class="mono">Compliance by Design</div>
+<h2>Hardware as a legal shield</h2>
+<p class="lead">Software creates the intelligence. But only certified hardware can legally bring it into the physical world. That is why we design the AI Box from day one to pass European rules. It is not certified yet; this is what we are working towards:</p>
+<ul class="chk">
+<li><b>CE certification</b> – electromagnetic compatibility (EMC) and low-voltage safety (LVD).</li>
+<li><b>EU AI Act</b> – no biometric analysis in the cloud, no prohibited use cases.</li>
+<li><b>GDPR</b> – clear information about what is processed where. In the Heavy Edge version, data is to stay in the room.</li>
+<li><b>Secure chassis</b> – self-extinguishing materials, interference shielding and locked firmware against tampering.</li>
+</ul></div></section>
+
+<section class="sec s" id="pouziti"><div class="w">
+<div class="mono">Where the AI Box helps</div>
+<h2>AI that welcomes, advises and helps</h2>
+<div class="grid">
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_885c960e23c34f4b9c1ce86693cc6d12~mv2.jpg" alt="Glamping mirror with an AI receptionist offering wifi, hot tub and breakfast" loading="lazy"><h3>Hotels and glamping</h3><p>A receptionist in the mirror: wifi password, breakfast orders, trip tips, heating and hot tub control.</p></div>
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_169257cf1281462e8768d3e30e935a92~mv2.jpg" alt="AI guide in the glass wall of a company lobby" loading="lazy"><h3>Lobbies and shops</h3><p>A guide in a glass wall that answers visitors and shows the way.</p></div>
+<div class="card"><img class="photo" src="https://static.wixstatic.com/media/51e714_09184a7e7c6e41dfaf313b0150afadd7~mv2.jpg" alt="Assistance panels in a rehabilitation centre" loading="lazy"><h3>Care and healthcare</h3><p>An assistant for patient intake and communication. Always with professional partners and without compromising privacy.</p></div>
+<div class="card"><div class="num">+</div><h3>Schools and developers</h3><p>An AI desk and coding sandbox for teaching. A safe environment for first AI projects of your own.</p></div>
+</div></div></section>
+
+<section class="sec" id="partneri"><div class="w">
+<div class="mono">B2B · for partners</div>
+<h2>We supply the brain. You build a beautiful product.</h2>
+<p class="lead">Glaziers, joiners and furniture makers need no IT department. They build the AI Box into their design and sell an AI product under their own brand. CE certification of the AI Box is our job.</p>
+<div class="tiers">
+<div class="tier"><span class="mono">Tier 1</span><h3 style="margin-top:8px">Blank Canvas</h3><dl><dt>For whom</dt><dd>Independent developers</dd><dt>What we deliver</dt><dd>Hardware without an OS, CE certification in preparation</dd></dl></div>
+<div class="tier"><span class="mono">Tier 2</span><h3 style="margin-top:8px">DevKit</h3><dl><dt>For whom</dt><dd>Software studios and integrators</dd><dt>What we deliver</dt><dd>Hardware + base system in a secure sandbox</dd></dl></div>
+<div class="tier"><span class="mono">Tier 3</span><h3 style="margin-top:8px">Full SaaS</h3><dl><dt>For whom</dt><dd>Hotels, companies, shops</dd><dt>What we deliver</dt><dd>Hardware + a tuned conversational AI agent</dd></dl></div>
+</div></div></section>
+
+<section class="sec" id="pristup"><div class="w">
+<div class="mono">Partner area · invitation only</div>
+<h2>Private materials for partners</h2>
+<p class="lead">We share technical documents, the AI Box integration plan and partnership proposals only with invited partners. Access comes via a personal link.</p>
+<div class="acts"><a class="btn" href="mailto:enginery.ai@gmail.com?subject=Partner%20area%20access%20request">Request access</a></div>
+</div></section>
+<section class="sec s" id="ekosystem"><div class="w">
+<div class="mono">Ecosystem</div>
+<h2>Where you will find the AI Box</h2>
+<div class="eco">
+<div class="me"><b translate="no" class="notranslate">Enginery.AI</b><span>Development, manufacturing and certification preparation of the AI Box.</span></div>
+<a href="https://czechrepublic.ai/#ai-box"><b>czechrepublic.ai</b><span>Czech AI community, courses and the AI Box at home.</span></a>
+<a href="https://fantasy-hotel.com"><b>Fairy-tale stays</b><span>Fairy-tale accommodation where the AI Box welcomes guests.</span></a>
+<div><b>Growsign</b><span>Kitchens, wardrobes and living-room walls with the AI Box.</span></div>
+</div>
+<div class="steps">
+<div><b>Done</b><span>Working AI Box Light prototype with a voice assistant.</span></div>
+<div><b>In progress</b><span>Pre-certification testing, a glass coating line, space for cell-based production.</span></div>
+<div><b>Next step</b><span>CE certification of the Light model and the first certified units for manufacturing partners.</span></div>
+</div></div></section>
+
+<section class="sec" id="spusteni"><div class="w">
+<div class="mono">Project launch</div>
+<h2>What lies ahead at launch</h2>
+<p class="lead">The prototype works. These are the tasks between it and production, which we are preparing for 2027.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>CE certification</h3><p>Electromagnetic compatibility (EMC) and low-voltage safety (LVD) testing of the AI Box Light.</p></div>
+<div class="card"><div class="num">02</div><h3>Building the production cells</h3><p>Modular building units, each set up as a small workshop where the AI Box can be made.</p></div>
+<div class="card"><div class="num">03</div><h3>Decentralised production</h3><p>Instead of one large factory, a network of smaller cells working to the same procedure.</p></div>
+<div class="card"><div class="num">04</div><h3>Finishing the software</h3><p>Completing the voice assistant, continuous testing and documentation for other developers.</p></div>
+</div></div></section>
+
+<section class="sec contact" id="kontakt"><div class="w">
+<div class="mono" style="color:#9AA3AC"><span class="dot"></span>Contact</div>
+<h2>Want the AI Box in your product?</h2>
+<p class="lead">We are a team of electrical engineers, developers and glass-production people. Get in touch and we will send the documents and arrange a demo.</p>
+<div class="acts"><a class="btn" href="mailto:enginery.ai@gmail.com?subject=Enginery.AI%20%E2%80%93%20AI%20Box%20inquiry">Send an e-mail</a><a class="btn g" href="https://czechrepublic.ai/#ai-box">AI Box on czechrepublic.ai</a></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 <span translate="no" class="notranslate">Enginery.AI</span> · AI infrastructure of the future</span><span>Part of <a href="https://czechrepublic.ai">czechrepublic.ai</a></span></div></footer>
+</body>
+</html>
