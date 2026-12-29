@@ -1,0 +1,48 @@
+name: Aktualizace webu
+# Kazdou pulhodinu stahne novou verzi webu z Wixu, vykresli stranky do hotoveho HTML,
+# vystavi je a overi, ze je domena opravdu ukazuje. Kdyz neco nesedi, beh skonci chybou.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/**']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: aktualizace
+env:
+  ZDROJ: https://headless-oyckqyqfolz-growsign-1408.wix-site-host.com
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Stahnout a vykreslit web
+        run: python3 .github/web.py
+      - name: Ulozit zmeny
+        id: ulozit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Zadna zmena."
+          else
+            git commit -m "Aktualizace webu $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+            echo "zmena=ano" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Vystavit web
+        if: steps.ulozit.outputs.zmena == 'ano'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Overit zivou domenu
+        run: python3 .github/web.py over
+      - name: Dat vedet vyhledavacum
+        if: steps.ulozit.outputs.zmena == 'ano'
+        continue-on-error: true
+        run: curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @"$RUNNER_TEMP/indexnow.json" -w '%{http_code}\n'
