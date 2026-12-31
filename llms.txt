@@ -1,10 +1,10 @@
 # Enginery.AI
 
 ## Homepage link
-- [home](https://headless-oyckqyqfolz-growsign-1408.wix-site-host.com/)
+- [home](https://enginery.ai/)
 
 ## Sitemap
-- [Sitemap](https://headless-oyckqyqfolz-growsign-1408.wix-site-host.com/sitemap.xml)
+- [Sitemap](https://enginery.ai/sitemap.xml)
 
 ## AI Agent Access
 
