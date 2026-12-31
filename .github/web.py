@@ -32,8 +32,62 @@ def bezpecne(data, kde):
         assert not re.match(r'[\s\x00-\x20]*(javascript|data|vbscript|file|blob)\s*:', data, re.I), f'Podezrely odkaz: {kde}'
 
 
-def zabezpec(html):
+def uprav_html(html, cesta=''):
+    """Opravy fotek, SEO metadat a drobnosti ve vzhledu, ktere preziji aktualizaci z Wixu."""
+    hero_url = 'https://static.wixstatic.com/media/51e714_169257cf1281462e8768d3e30e935a92~mv2.jpg'
+    glamp_url = 'https://static.wixstatic.com/media/51e714_885c960e23c34f4b9c1ce86693cc6d12~mv2.jpg'
+    rehab_url = 'https://static.wixstatic.com/media/51e714_09184a7e7c6e41dfaf313b0150afadd7~mv2.jpg'
+    # 1. Nahradit og:image novou fotorealistickou hero fotkou (plna adresa).
+    if os.path.isfile('img/hero-ai-box.jpg'):
+        html = html.replace(
+            f'<meta property="og:image" content="{hero_url}">',
+            f'<meta property="og:image" content="{WEB}/img/hero-ai-box.jpg">',
+        )
+        # 2. Nahradit hero fotku v obou jazycich (samostatna fotka interieru se skrytym AI Boxem).
+        html = html.replace(
+            f'<img class="photo" src="{hero_url}" alt="Glass wall in a lobby with an AI guide welcoming visitors">',
+            '<img class="photo" src="img/hero-ai-box.jpg" alt="Modern living room cabinetry with an integrated AI Box smoked-glass panel">',
+        )
+        html = html.replace(
+            f'<img class="photo" src="{hero_url}" alt="Skleněná stěna v lobby s AI průvodcem, který vítá návštěvníky">',
+            '<img class="photo" src="img/hero-ai-box.jpg" alt="Moderní nábytek v obývacím pokoji se skrytým AI Boxem za kouřovým sklem">',
+        )
+    # 3. Nahradit karty pouziti (lobby, glamping, rehabilitace) novymi fotorealistickymi snimky.
+    if os.path.isfile('img/lobby-glass.jpg'):
+        html = html.replace(hero_url, 'img/lobby-glass.jpg')
+    if os.path.isfile('img/glamping-mirror.jpg'):
+        html = html.replace(glamp_url, 'img/glamping-mirror.jpg')
+    if os.path.isfile('img/rehab-panel.jpg'):
+        html = html.replace(rehab_url, 'img/rehab-panel.jpg')
+    # 4. Zkratit mirne dlouhy anglicky meta popisek pro Google (172 -> 152 znaku).
+    html = html.replace(
+        'content="Enginery.AI develops the AI Box, a voice assistant and display hidden behind glass in furniture, mirrors and partitions. Working prototype, CE certification in preparation."',
+        'content="Enginery.AI develops AI Box: a voice assistant and display hidden behind glass in furniture, mirrors and partitions. Prototype ready, CE in preparation."',
+    )
+    # 5. Zarovnani tlacitka jazyka, mirne odsazeni loga na tabletu a lehke rozostreni listy.
+    if 'id="seo-css"' not in html and '</head>' in html:
+        styl = '<style id="seo-css">header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}nav{align-items:center}.lang{line-height:1}@media(max-width:980px){header .w{padding-top:10px;padding-bottom:6px;gap:6px 20px}}</style>'
+        html = html.replace('</head>', styl + '\n</head>', 1)
+    # 6. Pridat Twitter/X kartu pro sdileni odkazu, pokud uz neni.
+    hlavicka = re.search(r'<head>(.*?)</head>', html, re.S)
+    if hlavicka and 'name="twitter:card"' not in hlavicka[1]:
+        tit = re.search(r'<title[^>]*>(.*?)</title>', hlavicka[1], re.S)
+        pop = re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"', hlavicka[1])
+        og_img = re.search(r'<meta[^>]*property="og:image"[^>]*content="([^"]*)"', hlavicka[1])
+        tagy = ['<meta name="twitter:card" content="summary_large_image">']
+        if tit:
+            tagy.append(f'<meta name="twitter:title" content="{tit[1].strip()}">')
+        if pop:
+            tagy.append(f'<meta name="twitter:description" content="{pop[1]}">')
+        if og_img:
+            tagy.append(f'<meta name="twitter:image" content="{og_img[1]}">')
+        html = html.replace('</head>', '\n'.join(tagy) + '\n</head>', 1)
+    return html
+
+
+def zabezpec(html, cesta=''):
     """Prida pravidla CSP: spusti se jen skripty, ktere ve strance opravdu jsou."""
+    html = uprav_html(html, cesta)
     skripty = [m[1] for m in re.finditer(r'<script(?![^>]*(?:src=|ld\+json))[^>]*>(.*?)</script>', html, re.S)]
     otisky = ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in skripty) or "'none'"
     znacky = (f'<meta http-equiv="Content-Security-Policy" content="{CSP.format(skripty=otisky)}">'
@@ -115,10 +169,19 @@ def main():
         print('Zdroj se nezmenil.')
         return
     vystup = dict(nove)
+    if os.path.isdir('img'):
+        for soubor in sorted(os.listdir('img')):
+            c = 'img/' + soubor
+            if os.path.isfile(c) and re.fullmatch(r'img/[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png|webp|svg)', c):
+                vystup[c] = open(c, 'rb').read()
     stranky = json.loads(nove['stranky.json']) if 'stranky.json' in nove else None
     for cesta in nove:
         if cesta.endswith('.html'):
-            vystup[cesta] = zabezpec(nove[cesta].decode())
+            vystup[cesta] = zabezpec(nove[cesta].decode(), cesta)
+    if 'llms.txt' in vystup:
+        llms = vystup['llms.txt'].decode()
+        llms = llms.replace(ZDROJ + '/)', WEB + '/)').replace(ZDROJ + '/sitemap.xml', WEB + '/sitemap.xml')
+        vystup['llms.txt'] = llms.encode()
     if stranky:
         vystup.update(vykresli(nove, stranky))
         adresy = [WEB + '/' + cesta for _, cesta in stranky]
